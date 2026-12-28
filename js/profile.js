@@ -51,13 +51,15 @@ async function refreshInternalList() {
 
     // Loop through each level that's completed
     all_completed_levels.forEach((completed_level, index) => {
-        if (completed_level["points"] != 0) { // Uhhhhh idk what this does
+        if (completed_level["points"] != 0) { // Excludes all previously-extreme now insane levels
             all_completed_levels[index] = all_levels.find(item => item.id === completed_level["id"]); // Update the level with the level data obtained at site-visit
-            // That does mean if a level gets placed as a user is on the site everything breaks temporarily but just give it a refresh and it's fine
+            // That does mean if a level gets placed while a user is on the site everything breaks temporarily but just give it a refresh and it's fine
             // The entire system is designed in a way so that it's incredibly easy for everything to refresh
 
             total_points = total_points + all_completed_levels[index]["points"] / 10; // Calculate the total points we have
             // AREDL keeps everything in integers so if a level is worth 123.4 points it's returned as 1234, so we have to divide the points by 10
+
+            total_points = Math.round(total_points * 10) / 10; // Round to 1 decimal place
         };
     });
 
@@ -77,7 +79,7 @@ async function refreshList() {
 
     // Loop through each level that's completed
     all_completed_levels.forEach((completed_level, index) => {
-        if (completed_level["points"] != 0) { // Uhhhhh idk what this does 
+        if (completed_level["points"] != 0) { // Excludes all previously-extreme now insane levels
             // This is the white text that shows the level name and the level points
             var completed_level_text = document.createElement("p");
 
@@ -253,19 +255,21 @@ document.addEventListener("DOMContentLoaded", () => {
             
             // Populate the list of levels to add with all the levels gotten at page load
             all_levels.forEach((item, index) => {
-                // The main item
-                var newDiv = document.createElement("div");
-                newDiv.classList = ["option"];
-                newDiv.dataset.value = index + 1;
-                // The bgs are stored in a github repo
-                newDiv.style = `--bg-img: url('https://cdn.jsdelivr.net/gh/All-Rated-Extreme-Demon-List/Thumbnails@main/levels/cards/${item["level_id"]}.webp')`
+                if (item["points"] != 0) { // Only include extremes (there's insanes on the aredl that were demoted from extreme to insane)
+                    // The main item
+                    var newDiv = document.createElement("div");
+                    newDiv.classList = ["option"];
+                    newDiv.dataset.value = index + 1;
+                    // The bgs are stored in a github repo
+                    newDiv.style = `--bg-img: url('https://cdn.jsdelivr.net/gh/All-Rated-Extreme-Demon-List/Thumbnails@main/levels/cards/${item["level_id"]}.webp')`
 
-                // The text containing the level info
-                var newSpan = document.createElement("span");
-                newSpan.innerHTML = `#${index + 1} - ${item["name"]} - ${item["points"] / 10}`;
+                    // The text containing the level info
+                    var newSpan = document.createElement("span");
+                    newSpan.innerHTML = `#${index + 1} - ${item["name"]} - ${item["points"] / 10}`;
 
-                newDiv.appendChild(newSpan);
-                dropdown.querySelector("#options").appendChild(newDiv);
+                    newDiv.appendChild(newSpan);
+                    dropdown.querySelector("#options").appendChild(newDiv);
+                }
             });
             
             const options = dropdown.querySelectorAll(".option");
