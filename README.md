@@ -26,7 +26,7 @@ Remember, this site is still not finished yet! However, as you will see in the n
 
 # Contributing
 
-The codebase has been cleaned up so now it's easier to contribute. I am getting a roadmap set up of everything I am planning to add, but if you have any ideas of things I should implement, feel free to create an issue here or DM me on discord: @sweepsweep2
+The codebase has been cleaned up so now it's easier to contribute. Here's a [list of planned features and their statuses](https://github.com/users/SweepSweep2/projects/2). If you have any ideas of things I should implement, feel free to create an issue here or DM me on discord: @sweepsweep2
 
 ---
 
