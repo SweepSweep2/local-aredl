@@ -14,7 +14,7 @@ Keep in mind that this website should not be used 100% in replacement to AREDL!!
 
 # You are going to steal my AREDL account!
 
-No I wont. If you are scared of getting your AREDL account stolen by the record importer feature (where you have to add your AREDL API key), go to [profile.js](view-source:https://sweepsweep2.github.io/local-aredl/js/profile.js). There, comments will guide you through everything the website does with your AREDL API key and your account.
+No I wont. If you are scared of getting your AREDL account stolen by the record importer feature (where you have to add your AREDL API key), go to [profile.js](https://sweepsweep2.github.io/local-aredl/js/profile.js). There, comments will guide you through everything the website does with your AREDL API key and your account.
 
 If you are really that scared, however, then just don't use the record importer feature. Add all the levels manually yourself, it only takes a couple of minutes depending on how many levels you've beaten.
 
