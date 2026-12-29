@@ -316,6 +316,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const controlPanel = document.getElementById("control-panel");
             const uploadProfilePicture = controlPanel.querySelector("#upload-profile-picture2");
             const uploadProfilePictureInput = controlPanel.querySelector("#profile-picture-input2");
+            const deleteProfile = controlPanel.querySelector("#delete-button");
+            const deleteProfileYes = controlPanel.querySelector("#delete-yes");
+            const deleteProfileNo = controlPanel.querySelector("#delete-no");
+            const deleteProfileConfirmation = controlPanel.querySelector("#delete-warning");
 
             // Change the username if the username button is pressed
             controlPanel.querySelector("#username-change-button").addEventListener("click", () => {
@@ -343,6 +347,36 @@ document.addEventListener("DOMContentLoaded", () => {
                     reader.readAsDataURL(file);
                     location.reload();
                 };
+            });
+
+            // Show the confirmation to delete the profile
+            deleteProfile.addEventListener("click", (e) => {
+                deleteProfileYes.style = "display: block";
+                deleteProfileNo.style = "display: block";
+                deleteProfileConfirmation.style = "display: block";
+                deleteProfile.style = "display: none;"
+            });
+
+            // Restore everything back to original when clicking no to deleteing the profile
+            deleteProfileNo.addEventListener("click", (e) => {
+                deleteProfileYes.style = "display: none";
+                deleteProfileNo.style = "display: none";
+                deleteProfileConfirmation.style = "display: none";
+                deleteProfile.style = "display: block";
+            });
+
+            // Deletes the profile
+            deleteProfileYes.addEventListener("click", (e) => {
+                deleteProfileYes.style = "display: none";
+                deleteProfileNo.style = "display: none";
+                deleteProfileConfirmation.style = "display: none";
+                deleteProfile.style = "display: none";
+
+                localStorage.clear();
+                location.reload();
+
+                // Because of how the code here is set up, we can just completely remove the local storage
+                // and refresh because it will all get generated upon refresh.
             });
 
             // Show everything about the profile

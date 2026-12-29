@@ -59,7 +59,7 @@
             <!-- Hidden html element :O -->
             <input style="display: none" type="file" id="profile-picture-input" accept="image/*">
             <div class="containss-upload-profile-picture">
-                <button id="upload-profile-picture">Click to upload! (max 2mb)</button>
+                <button id="upload-profile-picture">Click to upload! (max 1mb)</button>
             </div>
             
         </div>
@@ -129,7 +129,12 @@
 
         <input style="width: 50%" id="username-change" placeholder="New username"><button id="username-change-button">Change Username</button>
         <h3>Change Profile Picture</h3>
-        <input style="display: none" type="file" id="profile-picture-input2" accept="image/*"><button id="upload-profile-picture2">Click to upload! (max 2mb)</button>
+        <input style="display: none" type="file" id="profile-picture-input2" accept="image/*"><button id="upload-profile-picture2">Click to upload! (max 1mb)</button>
+        <h2>--------------</h2>
+        <button class="delete-button" id="delete-button">Delete Profile</button>
+        <h2 class="delete-warning" id="delete-warning">Are you sure you want to delete your profile? This is not reversible.</h2>
+        <button class="delete-yes" id="delete-yes">Yes</button>
+        <button class="delete-no" id="delete-no">No</button>
     </div>
 
     <footer class="site-footer">

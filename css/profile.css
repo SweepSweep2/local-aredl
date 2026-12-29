@@ -254,3 +254,19 @@ button:hover {
     justify-content: center;
     align-items: center;
 }
+
+.delete-button {
+    color: darkred;
+}
+
+.delete-warning {
+    display: none;
+}
+
+.delete-yes {
+    display: none;
+}
+
+.delete-no {
+    display: none;
+}
